@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>雲林精選好物｜線上訂購表單</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <style>
+    body {
+      font-family: "Microsoft JhengHei", Arial, sans-serif;
+      background-color: #f4f7f6;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    .header-banner {
+      text-align: center;
+      padding: 30px 20px 10px;
+      color: #2c3e50;
+    }
+    .header-banner h1 {
+      margin: 0;
+      font-size: 2rem;
+    }
+    .header-banner p {
+      color: #555;
+      margin-top: 8px;
+    }
+    .icon-badge {
+      color: #e67e22;
+      margin-right: 8px;
+    }
+
+    .feature-badges {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+    .badge-item {
+      background-color: #ffffff;
+      border: 1px solid #dcdde1;
+      border-radius: 20px;
+      padding: 5px 14px;
+      font-size: 0.9rem;
+      color: #2c3e50;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+    .badge-item i {
+      color: #27ae60;
+      margin-right: 5px;
+    }
+
+    main {
+      flex: 1;
+      padding: 20px;
+      text-align: center;
+    }
+
+    table.order-table {
+      margin: 0 auto;
+      width: max-content;
+      border-collapse: collapse;
+      background-color: #ffffff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    table.order-table th,
+    table.order-table td {
+      border: 1px solid #bdc3c7;
+      padding: 6px 8px;
+      text-align: center;
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+
+    table.order-table thead th {
+      background-color: #2c3e50;
+      color: #ffffff;
+      font-size: 1.05rem;
+      padding: 10px 8px;
+    }
+
+    .item-icon {
+      margin-right: 6px;
+      color: #d35400;
+    }
+
+    table.order-table td.img-cell {
+      padding: 0;
+      line-height: 0;
+    }
+
+    .product-img {
+      width: 110px;
+      height: 110px;
+      object-fit: cover;
+      display: block;
+      background-color: #fafafa;
+    }
+
+    input[type="number"].qty-input {
+      width: 52px;
+      padding: 3px;
+      font-size: 1rem;
+      text-align: center;
+      border: 1px solid #95a5a6;
+      border-radius: 4px;
+    }
+
+    tr.total-row {
+      background-color: #ecf0f1;
+      font-weight: bold;
+      font-size: 1.15rem;
+      color: #c0392b;
+    }
+
+    tr.total-row td.empty-cell {
+      border-right: none;
+      border-left: none;
+    }
+    tr.total-row td:first-child {
+      border-left: 1px solid #bdc3c7;
+    }
+    tr.total-row td.total-label {
+      border-left: none;
+      text-align: right;
+      padding-right: 6px;
+    }
+
+    .notice-box {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 10px 20px;
+      background-color: #fff8e7;
+      border-left: 4px solid #f39c12;
+      color: #7f6000;
+      font-size: 0.95rem;
+      border-radius: 4px;
+    }
+    .notice-box i {
+      color: #f39c12;
+      margin-right: 6px;
+    }
+
+    .submit-area {
+      margin: 25px 0 30px;
+      text-align: center;
+    }
+    .btn-submit {
+      font-size: 1.6rem;
+      font-weight: bold;
+      color: #ffffff;
+      background: linear-gradient(135deg, #ff7e5f, #feb47b);
+      border: none;
+      padding: 15px 45px;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(255, 126, 95, 0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(255, 126, 95, 0.6);
+    }
+
+    footer {
+      background-color: #1a252f;
+      color: #ecf0f1;
+      text-align: center;
+      padding: 20px;
+      font-size: 1rem;
+      margin-top: auto;
+    }
+    footer i {
+      color: #f1c40f;
+      margin: 0 5px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header-banner">
+    <h1><i class="fa-solid fa-store icon-badge"></i>雲林精選農特產商城<i class="fa-solid fa-seedling" style="color:#27ae60; margin-left:8px;"></i></h1>
+    <p><i class="fa-solid fa-truck-fast icon-badge"></i>全館新鮮直送・請輸入欲訂購的商品數量</p>
+    
+    <div class="feature-badges">
+      <span class="badge-item"><i class="fa-solid fa-award"></i>雲林在地嚴選</span>
+      <span class="badge-item"><i class="fa-solid fa-leaf"></i>天然無添加</span>
+      <span class="badge-item"><i class="fa-solid fa-shield-halved"></i>品質安心保證</span>
+    </div>
+  </div>
+
+  <main>
+    <form id="orderForm" onsubmit="submitOrder(event)">
+      <table class="order-table">
+        <thead>
+          <tr>
+            <th><i class="fa-solid fa-tag"></i> 品名</th>
+            <th><i class="fa-solid fa-image"></i> 圖片</th>
+            <th><i class="fa-solid fa-dollar-sign"></i> 單價</th>
+            <th><i class="fa-solid fa-calculator"></i> 數量</th>
+            <th><i class="fa-solid fa-coins"></i> 小計</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><i class="fa-solid fa-mug-hot item-icon"></i>古坑黃金烘焙咖啡豆 (半磅)</td>
+            <td class="img-cell">
+              <img class="product-img" src="image/coffee bean.jpg" alt="古坑黃金烘焙咖啡豆">
+            </td>
+            <td class="unit-price" data-price="350">350</td>
+            <td>
+              <input type="number" class="qty-input" value="0" min="0" max="999" onchange="calculateTotal()" oninput="calculateTotal()">
+            </td>
+            <td class="subtotal">0</td>
+          </tr>
+
+          <tr>
+            <td><i class="fa-solid fa-gift item-icon"></i>斗六老欉文旦柚禮盒 (5斤)</td>
+            <td class="img-cell">
+              <img class="product-img" src="image/wentan pomelo.jpg" alt="斗六老欉文旦柚禮盒">
+            </td>
+            <td class="unit-price" data-price="480">480</td>
+            <td>
+              <input type="number" class="qty-input" value="0" min="0" max="999" onchange="calculateTotal()" oninput="calculateTotal()">
+            </td>
+            <td class="subtotal">0</td>
+          </tr>
+
+          <tr>
+            <td><i class="fa-solid fa-bottle-droplet item-icon"></i>西螺古法釀造黑豆蔭油 (組)</td>
+            <td class="img-cell">
+              <img class="product-img" src="image/soy sauce.jpg" alt="西螺古法釀造黑豆蔭油">
+            </td>
+            <td class="unit-price" data-price="260">260</td>
+            <td>
+              <input type="number" class="qty-input" value="0" min="0" max="999" onchange="calculateTotal()" oninput="calculateTotal()">
+            </td>
+            <td class="subtotal">0</td>
+          </tr>
+
+          <tr>
+            <td><i class="fa-solid fa-droplet item-icon"></i>北港手工冷壓黑麻油 (瓶)</td>
+            <td class="img-cell">
+              <img class="product-img" src="image/black sesame oil.jpg" alt="北港手工冷壓黑麻油">
+            </td>
+            <td class="unit-price" data-price="420">420</td>
+            <td>
+              <input type="number" class="qty-input" value="0" min="0" max="999" onchange="calculateTotal()" oninput="calculateTotal()">
+            </td>
+            <td class="subtotal">0</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr class="total-row">
+            <td class="empty-cell"></td>
+            <td class="empty-cell"></td>
+            <td class="empty-cell"></td>
+            <td class="total-label"><i class="fa-solid fa-cart-shopping"></i> 合計：</td>
+            <td id="grand-total">0</td>
+          </tr>
+        </tfoot>
+      </table>
+
+      <div>
+        <div class="notice-box">
+          <i class="fa-solid fa-circle-info"></i>貼心提醒：單筆訂單滿 1,500 元即享常溫宅配免運優惠！
+        </div>
+      </div>
+
+      <div class="submit-area">
+        <button type="submit" class="btn-submit">
+          <i class="fa-solid fa-floppy-disk"></i> 存檔送出
+        </button>
+      </div>
+    </form>
+  </main>
+
+  <footer>
+    <p>
+      <i class="fa-solid fa-user-graduate"></i> 製作人：4B22C001 董育任 ｜ 
+      <i class="fa-solid fa-laptop-code"></i> 網頁設計作業十二
+    </p>
+  </footer>
+
+  <script>
+    function calculateTotal() {
+      const rows = document.querySelectorAll('.order-table tbody tr');
+      let grandTotal = 0;
+
+      rows.forEach(row => {
+        const price = parseInt(row.querySelector('.unit-price').getAttribute('data-price'), 10);
+        const qtyInput = row.querySelector('.qty-input');
+        let qty = parseInt(qtyInput.value, 10);
+
+        if (isNaN(qty) || qty < 0) {
+          qty = 0;
+        } else if (qty > 999) {
+          qty = 999;
+          qtyInput.value = 999;
+        }
+
+        const subtotal = price * qty;
+        row.querySelector('.subtotal').textContent = subtotal.toLocaleString();
+        grandTotal += subtotal;
+      });
+
+      document.getElementById('grand-total').textContent = grandTotal.toLocaleString();
+    }
+
+    function submitOrder(event) {
+      event.preventDefault();
+      const total = document.getElementById('grand-total').textContent;
+      if (total === "0") {
+        alert("您尚未選購任何商品，請先調整商品數量！");
+      } else {
+        alert("訂單已存檔送出！\n本次訂購總金額為：NT$ " + total + " 元");
+      }
+    }
+  </script>
+
+</body>
+</html>
